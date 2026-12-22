@@ -90,3 +90,28 @@ complaint.html<!DOCTYPE html>
   </script>
 </body>
 </html>
+
+track.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Complaint - NIVARA</title>
+</head>
+<body>
+  <a href="index.html">Home</a>
+  <h1>Track Complaint</h1>
+  <input id="cid" placeholder="Enter complaint ID">
+  <button id="btn">Track</button>
+  <p id="result"></p>
+  <script>
+    document.getElementById('btn').addEventListener('click', () => {
+      const id = document.getElementById('cid').value.trim();
+      const list = JSON.parse(localStorage.getItem('complaints') || '[]');
+      const c = list.find(x => x.id === id);
+      document.getElementById('result').textContent =
+        c ? 'Status: ' + c.status + ' | ' + c.text : 'Complaint not found';
+    });
+  </script>
+</body>
+</html>
