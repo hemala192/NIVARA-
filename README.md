@@ -225,3 +225,41 @@ admin.html<!DOCTYPE html>
   </script>
 </body>
 </html>
+
+
+style.cssbody {
+  font-family: system-ui, sans-serif;
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+h1 { color: #1d4ed8; }
+a {
+  display: inline-block;
+  margin: 6px 12px 6px 0;
+  color: #1d4ed8;
+}
+input, textarea, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  font: inherit;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+textarea { min-height: 120px; }
+button {
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#list p {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
