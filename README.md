@@ -50,7 +50,27 @@ create policy "anyone can submit" on complaints
 
 <index>
 <p id="msg"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  const db = supabase.createClient('YOUR_PROJECT_URL', 'YOUR_PUBLISHABLE_KEY');
+  const form = document.querySelector('form');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = 'NIV-' + crypto.randomUUID();
+    const { error } = await db.from('complaints').insert({
+      id,
+      name: form.querySelector('input').value,
+      text: form.querySelector('textarea').value
+    });
+    if (error) {
+      msg.textContent = 'Error: ' + error.message;
+      return;
+    }
+    msg.textContent = 'Saved! Your ID: ' + id;
+    form.reset();
+  });
+</script>
   const form = document.querySelector('form');
   form.addEventListener('submit', e => {
     e.preventDefault();
