@@ -54,3 +54,39 @@ HOME PAGE as sample  <!DOCTYPE html>
     form.reset();
   });
 </script>
+
+complaint.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Complaint - NIVARA</title>
+</head>
+<body>
+  <a href="index.html">Home</a>
+  <h1>Submit Complaint</h1>
+  <form>
+    <p><input placeholder="Your name" required></p>
+    <p><textarea placeholder="Describe your complaint" required></textarea></p>
+    <button>Submit</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    const form = document.querySelector('form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const list = JSON.parse(localStorage.getItem('complaints') || '[]');
+      const id = 'NIV-' + Date.now();
+      list.push({
+        id,
+        name: form.querySelector('input').value,
+        text: form.querySelector('textarea').value,
+        status: 'Submitted'
+      });
+      localStorage.setItem('complaints', JSON.stringify(list));
+      document.getElementById('msg').textContent = 'Saved! Your ID: ' + id;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
