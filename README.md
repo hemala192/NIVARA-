@@ -115,3 +115,35 @@ track.html<!DOCTYPE html>
   </script>
 </body>
 </html>
+
+admin.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - NIVARA</title>
+</head>
+<body>
+  <a href="index.html">Home</a>
+  <h1>Admin Dashboard</h1>
+  <div id="list"></div>
+  <script>
+    const list = JSON.parse(localStorage.getItem('complaints') || '[]');
+    const box = document.getElementById('list');
+    if (!list.length) box.textContent = 'No complaints yet';
+    list.forEach(c => {
+      const p = document.createElement('p');
+      p.textContent = c.id + ' | ' + c.name + ' | ' + c.text + ' ';
+      const s = document.createElement('select');
+      ['Submitted', 'In Progress', 'Resolved'].forEach(v => s.add(new Option(v)));
+      s.value = c.status;
+      s.onchange = () => {
+        c.status = s.value;
+        localStorage.setItem('complaints', JSON.stringify(list));
+      };
+      p.appendChild(s);
+      box.appendChild(p);
+    });
+  </script>
+</body>
+</html>
