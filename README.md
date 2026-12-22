@@ -137,7 +137,18 @@ track.html<!DOCTYPE html>
   <input id="cid" placeholder="Enter complaint ID">
   <button id="btn">Track</button>
   <p id="result"></p>
-  <script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient('YOUR_PROJECT_URL', 'YOUR_PUBLISHABLE_KEY');
+  const result = document.getElementById('result');
+  document.getElementById('btn').addEventListener('click', async () => {
+    const cid = document.getElementById('cid').value.trim();
+    const { data, error } = await db.rpc('track_complaint', { cid });
+    if (error) result.textContent = 'Error: ' + error.message;
+    else if (!data.length) result.textContent = 'Complaint not found';
+    else result.textContent = 'Status: ' + data[0].status + ' | ' + data[0].details;
+  });
+</script>
     document.getElementById('btn').addEventListener('click', () => {
       const id = document.getElementById('cid').value.trim();
       const list = JSON.parse(localStorage.getItem('complaints') || '[]');
