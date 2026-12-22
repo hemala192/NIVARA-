@@ -170,8 +170,42 @@ admin.html<!DOCTYPE html>
 <body>
   <a href="index.html">Home</a>
   <h1>Admin Dashboard</h1>
-  <div id="list"></div>
-  <script>
+  <form id="login">
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="pass" type="password" placeholder="Password" required>
+  <button>Login</button>
+</form>
+<div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient('YOUR_PROJECT_URL', 'YOUR_PUBLISHABLE_KEY',
+    { auth: { persistSession: false } });
+  const box = document.getElementById('list');
+  document.getElementById('login').onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await db.auth.signInWithPassword({
+      email: document.getElementById('email').value,
+      password: document.getElementById('pass').value
+    });
+    if (error) { box.textContent = error.message; return; }
+    const res = await db.from('complaints').select().order('created_at', { ascending: false });
+    if (res.error) { box.textContent = res.error.message; return; }
+    box.textContent = res.data.length ? '' : 'No complaints';
+    res.data.forEach(c => {
+      const p = document.createElement('p');
+      p.textContent = c.name + ' | ' + c.text + ' ';
+      const s = document.createElement('select');
+      ['Submitted', 'In Progress', 'Resolved'].forEach(v => s.add(new Option(v)));
+      s.value = c.status;
+      s.onchange = async () => {
+        const r = await db.from('complaints').update({ status: s.value }).eq('id', c.id);
+        if (r.error) alert(r.error.message);
+      };
+      p.appendChild(s);
+      box.appendChild(p);
+    });
+  };
+</script>
     const list = JSON.parse(localStorage.getItem('complaints') || '[]');
     const box = document.getElementById('list');
     if (!list.length) box.textContent = 'No complaints yet';
