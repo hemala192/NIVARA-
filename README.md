@@ -17,7 +17,7 @@ NIVARA lets users submit complaints and track them until they're resolved.
 To be decided
 FROM A COMPLIANT TO A SOLUTION 
 
-HOME PAGE <!DOCTYPE html>
+HOME PAGE as sample  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
