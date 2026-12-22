@@ -18,6 +18,19 @@ To be decided
 FROM A COMPLIANT TO A SOLUTION 
 
 HOME PAGE as sample  <!DOCTYPE html>
+
+Database 
+create table complaints (
+  id text primary key,
+  name text not null,
+  text text not null,
+  status text not null default 'Submitted',
+  created_at timestamptz default now()
+);
+alter table complaints enable row level security;
+grant insert on complaints to anon;
+create policy "anyone can submit" on complaints
+  for insert to anon with check (status = 'Submitted');
 <html lang="en">
 <head>
   <meta charset="UTF-8">
