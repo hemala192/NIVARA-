@@ -34,3 +34,23 @@ HOME PAGE as sample  <!DOCTYPE html>
   </form>
 </body>
 </html>
+
+<index>
+<p id="msg"></p>
+<script>
+  const form = document.querySelector('form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const list = JSON.parse(localStorage.getItem('complaints') || '[]');
+    const id = 'NIV-' + Date.now();
+    list.push({
+      id,
+      name: form.querySelector('input').value,
+      text: form.querySelector('textarea').value,
+      status: 'Submitted'
+    });
+    localStorage.setItem('complaints', JSON.stringify(list));
+    document.getElementById('msg').textContent = 'Saved! Your ID: ' + id;
+    form.reset();
+  });
+</script>
